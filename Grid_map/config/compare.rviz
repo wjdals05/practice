@@ -1,0 +1,75 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 10
+      Value: true
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Style: Points
+      Size (Pixels): 3
+      Value: true
+    - Class: rviz_default_plugins/Map
+      Name: Cartographer SLAM
+      Enabled: false
+      Topic:
+        Value: /map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Alpha: 0.8
+      Draw Behind: true
+      Value: false
+    - Class: rviz_default_plugins/Map
+      Name: Square cells
+      Enabled: true
+      Topic:
+        Value: /square_grid
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Alpha: 1
+      Draw Behind: true
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Hexagonal cells
+      Enabled: false
+      Topic:
+        Value: /hex_grid
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Value: false
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+      Value: false
+  Enabled: true
+  Global Options:
+    Fixed Frame: odom
+    Background Color: 48; 48; 48
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 80
+      X: 0
+      Y: 0
+      Angle: 0
+      Target Frame: <Fixed Frame>
+    Saved: ~

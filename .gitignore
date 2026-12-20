@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+install/
+log/
+results/
+*.db3
+*.mcap
+*.db3-shm
+*.db3-wal
