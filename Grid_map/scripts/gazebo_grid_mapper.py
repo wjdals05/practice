@@ -26,38 +26,6 @@ from simulate import Grid
 def point(xy,z=.015):
     return Point(x=float(xy[0]),y=float(xy[1]),z=z)
 
-def robot_markers():
-    """Keep the position symbol centered on the robot as RViz updates TF."""
-    markers = MarkerArray()
-
-    def add_marker(kind, height, color):
-        marker = Marker()
-        marker.header.frame_id = 'base_footprint'
-        marker.frame_locked = True
-        marker.ns = 'robot_pose'
-        marker.id = len(markers.markers)
-        marker.type = kind
-        marker.pose.orientation.w = 1.0
-        marker.pose.position.z = height
-        marker.color = color
-        markers.markers.append(marker)
-        return marker
-
-    rim = add_marker(Marker.CYLINDER, .20, ColorRGBA(r=.08, g=.11, b=.18, a=1.0))
-    rim.scale.x = rim.scale.y = .46
-    rim.scale.z = .01
-    disk = add_marker(Marker.CYLINDER, .22, ColorRGBA(r=1.0, g=.26, b=.02, a=1.0))
-    disk.scale.x = disk.scale.y = .40
-    disk.scale.z = .01
-
-    # Local +X is forward. The arrow is a display symbol, not the footprint.
-    arrow = add_marker(Marker.TRIANGLE_LIST, .24, ColorRGBA(r=1.0, g=1.0, b=1.0, a=1.0))
-    arrow.scale.x = arrow.scale.y = arrow.scale.z = 1.0
-    tip, left, tail, right = (.165, 0), (-.12, .115), (-.06, 0), (-.12, -.115)
-    arrow.points = [point(v, 0.) for v in (tip, left, tail, tip, tail, right)]
-    return markers
-
-
 class Mapper(Node):
     def __init__(self, opts):
         super().__init__('gazebo_grid_mapper')
@@ -74,8 +42,6 @@ class Mapper(Node):
         qos=QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.sq_pub=self.create_publisher(OccupancyGrid,'/square_grid',qos)
         self.hx_pub=self.create_publisher(MarkerArray,'/hex_grid',qos)
-        self.robot_pub = self.create_publisher(MarkerArray, '/grid_robot_pose', qos)
-        self.robot_pub.publish(robot_markers())
         self.tf=Buffer(); self.listener=TransformListener(self.tf,self)
         self.queue=deque(maxlen=12)
         self.sub=self.create_subscription(LaserScan,opts.scan,self.queue.append,qos_profile_sensor_data)
