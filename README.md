@@ -1,5 +1,7 @@
 # practice
 
+[사각·육각 격자 실험 결과와 영상 보기](Grid_map/experiments/) · [분석 가이드](Grid_map/experiments/02-multi-map/analysis.md)
+
 ROS 2 및 로보틱스 연구 실습 저장소.
 
 | 실습 | 내용 |

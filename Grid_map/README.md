@@ -1,5 +1,7 @@
 # 01. Grid Map — ROS 2 Humble
 
+[사각·육각 격자 실험 결과와 영상 보기](experiments/) · [분석 가이드](experiments/02-multi-map/analysis.md)
+
 목표: ROS 2의 데이터 흐름부터 Gazebo, RViz2, SLAM 지도 저장까지 이해하고, 동일한 센서 관측을 사각형·육각형 셀에 각각 기록한다.
 
 환경: Ubuntu 22.04, ROS 2 Humble, Gazebo Classic 11, TurtleBot3 Burger. 수업 때의 Jazzy/Gazebo Sim/SLAM Toolbox와는 명령 차이가 있다. 이미 설치된 PC는 재설치하지 않는다.
