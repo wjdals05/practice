@@ -68,7 +68,8 @@ def render(path):
     palette[255] = (152,136,118)
     palette[0] = WHITE
     palette[100] = (56,42,26)
-    writer = cv2.VideoWriter(str(output.with_suffix('.mp4')),cv2.VideoWriter_fourcc(*'avc1'),FPS,(1280,720))
+    preview = Path('cache')/output.with_suffix('.mp4').name
+    writer = cv2.VideoWriter(str(preview),cv2.VideoWriter_fourcc(*'avc1'),FPS,(1280,720))
     assert writer.isOpened()
     previous = -1
     for t in np.r_[np.arange(0,duration,SPEED/FPS),duration]:

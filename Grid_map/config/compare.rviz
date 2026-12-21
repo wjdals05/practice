@@ -21,6 +21,9 @@ Visualization Manager:
         Depth: 5
       Style: Points
       Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 255; 0; 0
+      Alpha: 1
       Value: true
     - Class: rviz_default_plugins/Map
       Name: Cartographer SLAM

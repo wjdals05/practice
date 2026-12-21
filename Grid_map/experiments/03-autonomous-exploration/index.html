@@ -15,8 +15,8 @@ section{overflow-x:auto}table{min-width:490px}p{margin:14px 0;color:#41576a}h2{f
 <header><h1>TurtleBot3 Burger 자율 탐색</h1><select aria-label="맵" id="world"></select><nav id="trials" aria-label="주행 회차"></nav></header>
 <p id="stats"></p>
 <video id="player" controls playsinline preload="metadata"></video>
-<nav><a id="movie">MP4 열기</a><a id="still">최종 지도 4종</a><a id="rv">RViz 캡처</a><a href="errors.csv">전체 CSV</a><a href="analysis.md">분석 문서</a></nav>
-<p>왼쪽은 Gazebo에서 기록한 경로입니다. 오른쪽은 같은 스캔을 누적한 결과로, 흰색은 빈 공간, 짙은 남색은 장애물, 회색은 미확정 영역입니다. 영상은 5배속입니다.</p>
+<nav><a id="movie">MP4 열기</a><a id="screen">분할 화면 캡처</a><a id="still">최종 지도 4종</a><a id="rv">RViz 캡처</a><a href="errors.csv">전체 CSV</a><a href="analysis.md">분석 문서</a></nav>
+<p>왼쪽은 RViz2의 10 cm 사각 지도, 오른쪽은 Gazebo입니다. 빨간 점은 LiDAR 관측값입니다. 같은 주행 기록을 두 창에서 재생해 녹화했습니다. 영상은 실제 주행 시간의 5배속입니다.</p>
 <section><table><thead><tr><th>격자</th><th>과대 검출 (m²)</th><th>누락 (m²)</th><th>합계 (m²)</th><th>IoU</th></tr></thead><tbody id="scores"></tbody></table></section>
 <h2>환경별 오차 비교</h2><img src="comparison.png" alt="6개 맵의 조건별 평균 과대 검출과 누락, 개별 주행의 총 오차">
 <script>
@@ -34,10 +34,11 @@ function selectRun(n) {
  const fmt = (v,d=2)=>Number(v).toFixed(d);
  document.querySelector('#stats').textContent = '출발 ('+fmt(r.x)+', '+fmt(r.y)+') m  ·  주행 '+fmt(r.meters)+' m  ·  '+fmt(r.seconds,1)+'초  ·  스캔 '+r.scans+'개  ·  바닥 관측률 '+fmt(r.coverage*100)+'%';
  const player = document.querySelector('#player');
- player.poster = 'captures/'+name+'.png';
+ player.poster = 'screens/'+name+'.png';
  player.src = 'captures/'+name+'.mp4';
  document.querySelector('#movie').href = player.src;
- document.querySelector('#still').href = player.poster;
+ document.querySelector('#screen').href = player.poster;
+ document.querySelector('#still').href = 'captures/'+name+'.png';
  document.querySelector('#rv').href = 'rviz/'+name+'.png';
  document.querySelector('#scores').innerHTML = rows.map((v,i)=>'<tr><td>'+labels[i]+'</td><td>'+fmt(v.extra,3)+'</td><td>'+fmt(v.missed,3)+'</td><td>'+fmt(v.total,3)+'</td><td>'+fmt(v.iou*100,1)+'%</td></tr>').join('');
  document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===n));

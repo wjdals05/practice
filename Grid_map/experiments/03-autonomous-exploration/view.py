@@ -9,7 +9,7 @@ import numpy as np
 import rclpy
 from geometry_msgs.msg import TransformStamped
 from nav_msgs.msg import OccupancyGrid
-from sensor_msgs.msg import JointState
+from sensor_msgs.msg import JointState, LaserScan
 from rclpy.qos import QoSProfile, DurabilityPolicy
 from tf2_ros import TransformBroadcaster
 from measure import histories, ROOT
@@ -22,6 +22,7 @@ class Viewer:
         self.tf = TransformBroadcaster(self.node)
         qos = QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.maps = self.node.create_publisher(OccupancyGrid,'/square_grid',qos)
+        self.scans = self.node.create_publisher(LaserScan,'/scan',10)
         self.joints = self.node.create_publisher(JointState,'/joint_states',10)
         self.processes = [
             subprocess.Popen(['ros2','run','robot_state_publisher','robot_state_publisher',
@@ -29,7 +30,17 @@ class Viewer:
             subprocess.Popen(['rviz2','-d',str(ROOT/'config/compare.rviz')], start_new_session=True)]
 
     def show(self,path,speed=5.,final=False,hold=2.):
-        poses = np.load(path)['poses']
+        with np.load(path) as data:
+            poses = data['poses']
+            ranges = data['ranges']
+            angles = data['angles']
+        scan = LaserScan()
+        scan.header.frame_id = 'base_scan'
+        scan.angle_min = float(angles[0])
+        scan.angle_max = float(angles[-1])
+        scan.angle_increment = float(angles[1]-angles[0])
+        scan.range_min = .12
+        scan.range_max = 3.5
         poses[:,0] -= poses[0,0]
         poses[:,3] = np.unwrap(poses[:,3])
         states = histories(path)['arr_2']
@@ -54,6 +65,10 @@ class Viewer:
             joints.name = ['wheel_left_joint','wheel_right_joint']
             joints.position = [0.,0.]
             self.joints.publish(joints)
+            if i != previous:
+                scan.ranges = ranges[i].tolist()
+            scan.header.stamp = tr.header.stamp
+            self.scans.publish(scan)
             if i != previous:
                 grid = OccupancyGrid()
                 grid.header = tr.header
