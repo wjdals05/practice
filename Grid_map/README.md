@@ -167,6 +167,8 @@ python3 scripts/gazebo_grid_mapper.py --resolution 0.20 --extent 5 --output resu
 rviz2 -d config/compare.rviz --ros-args -p use_sim_time:=true
 ```
 
+RViz에서 **Robot pose**를 켜면 주황색 원의 중심이 로봇 위치를, 흰 화살표가 전방을 나타낸다. 매퍼가 발행하는 `/grid_robot_pose` 마커는 TF의 `base_footprint`를 따라간다. 원은 가독성을 위해 확대했으므로 실제 차체 크기나 점유 면적 계산에 사용하지 않는다.
+
 Square cells/Hexagonal cells를 번갈아 체크 (같은 좌표에 격자가 겹친다). 필요하면 원래 Cartographer RViz를 닫아 메모리를 아낀다. 초기 TF 또는 지도 수신까지 상태 경고가 뜰 수 있다. 로봇을 천천히 조종한 뒤 정지하고 매퍼 터미널에서 Ctrl+C. 처리한 스캔이 있다면 results/live_20cm/에 PGM, YAML, CSV, NPZ, PNG가 저장된다.
 
 **중요**: 이 노드는 odom을 사용한 점유 맵 작성기이며 별도의 SLAM 위치 추정/루프 클로저를 수행하지 않는다. Cartographer /map은 독립적인 기준 결과다. `--frame map` 옵션으로 SLAM TF를 사용할 수 있지만 이전 관측의 소급 보정은 없다. 범위, 입력 스캔, 자세, 면적을 맞춰 비교해야 한다.

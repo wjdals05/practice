@@ -50,6 +50,14 @@ Visualization Manager:
         Reliability Policy: Reliable
         Durability Policy: Transient Local
       Value: false
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Robot pose
+      Enabled: true
+      Topic:
+        Value: /grid_robot_pose
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Value: true
     - Class: rviz_default_plugins/TF
       Name: TF
       Enabled: false
