@@ -16,7 +16,7 @@ def label(frame,text,x,y,size=.6,color=WHITE,width=1):
 
 
 def burger():
-    view = cv2.imread('rviz-burger.png')[150:416,378:580]
+    view = cv2.imread('rviz-burger.png')[60:326,49:251]
     rgba = cv2.cvtColor(view,cv2.COLOR_BGR2BGRA)
     rgba[:,:,3] = np.where(view[:,:,0]<240,255,0)
     return rgba
@@ -40,7 +40,7 @@ def render(path):
     poses[:,3] = np.unwrap(poses[:,3])
     duration = poses[-1,0]
     states = list(np.load(Path('cache')/path.name).values())
-    output = Path('captures')/path.stem
+    output = Path('cache')/path.stem
     output.parent.mkdir(exist_ok=True)
     model = burger()
     frame = np.full((720,1280,3),INK,np.uint8)
@@ -68,7 +68,7 @@ def render(path):
     palette[255] = (152,136,118)
     palette[0] = WHITE
     palette[100] = (56,42,26)
-    preview = Path('cache')/output.with_suffix('.mp4').name
+    preview = output.with_suffix('.mp4')
     writer = cv2.VideoWriter(str(preview),cv2.VideoWriter_fourcc(*'avc1'),FPS,(1280,720))
     assert writer.isOpened()
     previous = -1
@@ -101,7 +101,7 @@ def render(path):
 if __name__=='__main__':
     for path in sorted(Path('runs').glob('*.npz')):
         cache = Path('cache')/path.name
-        png = Path('captures')/path.with_suffix('.png').name
+        png = Path('cache')/path.with_suffix('.png').name
         if not cache.exists() or cache.stat().st_mtime < path.stat().st_mtime:
             raise RuntimeError('Run measure.py first')
         if not png.exists() or png.stat().st_mtime < cache.stat().st_mtime:
