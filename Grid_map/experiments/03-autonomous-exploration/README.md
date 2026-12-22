@@ -1,5 +1,7 @@
 # Burger 자율 탐색과 사각·육각 격자 비교
 
+[발표용 원본 월드·해상도별 비교 사진과 주행 영상](presentation/)
+
 [결과 분석](analysis.md) · [오차와 출발 좌표](errors.csv) · [주행 영상과 최종 비교](captures/) · [RViz 화면](rviz/) · [Burger 확대 화면](rviz-burger.png)
 
 파일명은 환경 번호와 회차를 밑줄로 연결했다. 예를 들어 [4_1.mp4](captures/4_1.mp4)는 선반 맵의 첫 번째 주행이다. 환경 번호는 1 TurtleBot3 World, 2 DQN Stage 2, 3 Simple Room, 4 Shelves, 5 Angled Panels, 6 Mixed Pillars 순이다.
