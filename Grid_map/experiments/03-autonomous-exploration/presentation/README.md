@@ -4,7 +4,7 @@
 
 ## 1번 월드 확대 캡처
 
-Gazebo 평면 화면에서 꺾인 외벽과 중앙의 흰 기둥 9개를 확인할 수 있다. 비교 사진 오른쪽은 1회차 마지막 스캔과 10 cm 사각 점유 지도를 RViz2에서 재생한 화면이다. [Gazebo 원본 월드](01_gazebo.png) · [Gazebo와 RViz2 나란히 보기](01_gazebo_rviz.png)
+Gazebo 평면 화면에서 꺾인 외벽과 중앙의 흰 기둥 9개를 확인할 수 있다. 비교 사진은 RViz2와 Gazebo를 한 화면에 띄워 그대로 캡처했다. 왼쪽 RViz2에는 1회차 마지막 스캔과 10 cm 사각 점유 지도가 보인다. [Gazebo 원본 월드](01_gazebo.png) · [Gazebo와 RViz2 나란히 보기](01_gazebo_rviz.png)
 
 ## 3분 발표 순서
 
