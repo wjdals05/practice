@@ -1,0 +1,8 @@
+#!/bin/bash
+source setup_env.bash
+pwd; git status --short; git rev-parse HEAD; cat /etc/os-release; df -h .; free -h; lscpu
+gazebo --version; echo "$ROS_DISTRO $AMENT_PREFIX_PATH"
+for p in turtlebot3_gazebo gazebo_ros gazebo_plugins cartographer_ros rviz2 rosbag2_transport; do ros2 pkg prefix $p; ros2 pkg xml $p | grep '<version>'; done
+ros2 pkg executables cartographer_ros; ros2 bag --help
+dpkg-query -W ros-humble-cartographer ros-humble-cartographer-ros ros-humble-rviz2 gazebo
+ls /opt/ros/humble/lib/libcartographer.a

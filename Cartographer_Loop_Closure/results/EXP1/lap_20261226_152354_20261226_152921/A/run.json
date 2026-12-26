@@ -1,0 +1,13 @@
+{
+  "bag": "lap_20261226_152354",
+  "seed": 37,
+  "sha256": "81133d28bea43607557dd68a1ceec557fc8b280b479e49a6faea5b8e993597c9",
+  "config": "d57a60835fe0f57231de32dc6c916f84c26ffcc2752b4381072b982dc3aa52d0",
+  "effective": "5e66caa73dc65be340f884d8d3be62b26de13bae4a129d4a6de661b10f8b0803",
+  "inputs": "2aeef6b7fbf5ecc8d15490d6166298042f170673674d4e2c9b5eb708fa877a92",
+  "counts": "scans 2131 wheels 8277 nodes 959",
+  "versions": "../../environment.txt",
+  "status": "completed",
+  "delay": "NA offline",
+  "failure": null
+}

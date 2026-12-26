@@ -1,0 +1,6 @@
+image: end.pgm
+resolution: 0.050000
+origin: [-8.092438, -2.518599, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

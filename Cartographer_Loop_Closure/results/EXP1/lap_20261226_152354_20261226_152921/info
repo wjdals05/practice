@@ -1,0 +1,17 @@
+
+Files:             lap_20261226_152354_0.db3
+Bag size:          70.4 MiB
+Storage id:        sqlite3
+Duration:          426.300000000s
+Start:             Jan  1 1970 09:02:11.400000000 (131.400000000)
+End:               Jan  1 1970 09:09:17.700000000 (557.700000000)
+Messages:          165178
+Topic information: Topic: /cmd_vel | Type: geometry_msgs/msg/Twist | Count: 18921 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 2131 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 12540 | Serialization Format: cdr
+                   Topic: /imu | Type: sensor_msgs/msg/Imu | Count: 85187 | Serialization Format: cdr
+                   Topic: /ground_truth | Type: nav_msgs/msg/Odometry | Count: 21318 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 20817 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 4263 | Serialization Format: cdr
+

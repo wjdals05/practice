@@ -1,0 +1,19 @@
+#!/bin/bash
+set -eo pipefail
+source setup_env.bash
+bag=${1:?bag id required}
+[[ $bag =~ ^lap_[0-9]{8}_[0-9]{6}$ ]]
+test -f "data/bags/$bag/metadata.yaml"
+id=${bag}_$(date +%Y%m%d_%H%M%S)
+out="$LAB/results/EXP1/$id"
+mkdir "$out"
+echo "$out"
+trap 'echo "failed line $LINENO" >"$out/failure.log"' ERR
+cmake -S ws/src/loop_lab -B ws/build >"$out/build.log"
+cmake --build ws/build >>"$out/build.log"
+ros2 bag info "data/bags/$bag" >"$out/info"
+(cd "$out"; python3 "$LAB/scripts/extract.py" "$LAB/data/bags/$bag" | tee audit)
+for cond in A B;do bash scripts/replay "$id" "$cond";done
+python3 scripts/evaluate.py "$out" "$bag" A B
+cat "$out/metrics.csv"
+python3 scripts/plot_case.py "$out"

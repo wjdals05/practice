@@ -1,0 +1,10 @@
+data/bags/
+ws/build/
+ws/install/
+ws/log/
+ws/build.log
+__pycache__/
+results/**/input.txt
+results/**/gt.txt
+results/**/*.pbstream
+core*

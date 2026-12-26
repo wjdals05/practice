@@ -1,0 +1,3 @@
+#!/bin/bash
+source setup_env.bash
+exec gzserver --verbose --seed 37 -s libgazebo_ros_init.so ws/src/loop_lab/worlds/A.world

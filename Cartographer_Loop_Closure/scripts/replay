@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eo pipefail
+source setup_env.bash
+cd "results/EXP1/$1"
+mkdir "$2"; cd "$2"
+n=90
+if [[ $2 == A* ]]; then n=0; fi
+sed "s/optimize_every_n_nodes = 90/optimize_every_n_nodes = $n/" "$LAB/ws/src/loop_lab/config/exp.lua" >run.lua
+ulimit -c 0
+export GLOG_logtostderr=1
+/usr/bin/time -f '%U %S %e %M' -o timing timeout 180 "$LAB/ws/build/replay" < ../input.txt >stdout 2>stderr
+for s in *.pbstream; do
+  /opt/ros/humble/lib/cartographer_ros/cartographer_pbstream_to_ros_map -pbstream_filename "$s" -map_filestem "${s%.pbstream}" -resolution 0.05 >"$s.log" 2>&1
+done

@@ -1,0 +1,10 @@
+{'base_link': ('base_footprint', 0.0, 0.01), 'caster_back_link': ('base_link', -0.081, -0.004), 'imu_link': ('base_link', -0.032, 0.068), 'base_scan': ('base_link', -0.032, 0.172)} wheel endpoint 3.9569272266210627 0.006668973273553085 6.2996592351188365
+/imu 85187 131438000000 557787000000 backwards 0 median,max (0.005, 0.019)
+/odom 12540 131444000000 557770000000 backwards 0 median,max (0.034, 0.034)
+/tf 12540 131444000000 557770000000 backwards 0 median,max (0.034, 0.034)
+wheel 8277 131444000000 557770000000 backwards 0 median,max (0.068, 0.068)
+/ground_truth 21318 131446000000 557786000000 backwards 0 median,max (0.02, 0.02)
+/tf_static 1 131400000000 131400000000 backwards 0 median,max -
+/clock 4263 131500000000 557700000000 backwards 0 median,max (0.1, 0.1)
+/scan 2131 131601000000 557649000000 backwards 0 median,max (0.2, 0.21600000000000003)
+/cmd_vel 18921 178100000000 557000000000 backwards 0 median,max (0.0, 0.2)

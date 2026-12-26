@@ -1,0 +1,234 @@
+use_trajectory_builder_2d: true
+num_background_threads: 2
+pose_graph_options {
+  constraint_builder_options {
+    sampling_ratio: 0.3
+    max_constraint_distance: 15
+    min_score: 0.55
+    global_localization_min_score: 0.6
+    log_matches: true
+    fast_correlative_scan_matcher_options {
+      branch_and_bound_depth: 7
+      linear_search_window: 7
+      angular_search_window: 0.52359877559829882
+    }
+    fast_correlative_scan_matcher_options_3d {
+      branch_and_bound_depth: 8
+      min_rotational_score: 0.77
+      linear_xy_search_window: 5
+      linear_z_search_window: 1
+      angular_search_window: 0.26179938779914941
+      full_resolution_depth: 3
+      min_low_resolution_score: 0.55
+    }
+    ceres_scan_matcher_options {
+      occupied_space_weight: 20
+      translation_weight: 10
+      rotation_weight: 1
+      ceres_solver_options {
+        use_nonmonotonic_steps: true
+        max_num_iterations: 10
+        num_threads: 1
+      }
+    }
+    ceres_scan_matcher_options_3d {
+      occupied_space_weight: 5
+      occupied_space_weight: 30
+      translation_weight: 10
+      rotation_weight: 1
+      ceres_solver_options {
+        max_num_iterations: 10
+        num_threads: 1
+      }
+    }
+    loop_closure_translation_weight: 11000
+    loop_closure_rotation_weight: 100000
+  }
+  optimization_problem_options {
+    huber_scale: 10
+    ceres_solver_options {
+      max_num_iterations: 50
+      num_threads: 7
+    }
+    acceleration_weight: 110
+    rotation_weight: 16000
+    fixed_frame_pose_translation_weight: 10
+    fixed_frame_pose_rotation_weight: 100
+    local_slam_pose_translation_weight: 100000
+    local_slam_pose_rotation_weight: 100000
+    odometry_translation_weight: 100000
+    odometry_rotation_weight: 100000
+    use_online_imu_extrinsics_in_3d: true
+    fixed_frame_pose_tolerant_loss_param_a: 1
+    fixed_frame_pose_tolerant_loss_param_b: 1
+  }
+  global_sampling_ratio: 0.003
+  max_num_final_iterations: 200
+  matcher_translation_weight: 500
+  matcher_rotation_weight: 1600
+  log_residual_histograms: true
+  global_constraint_search_after_n_seconds: 10
+}
+trajectory_builder_2d_options {
+  min_z: -0.8
+  max_z: 2
+  voxel_filter_size: 0.025
+  adaptive_voxel_filter_options {
+    max_length: 0.5
+    min_num_points: 200
+    max_range: 50
+  }
+  real_time_correlative_scan_matcher_options {
+    linear_search_window: 0.1
+    angular_search_window: 0.3490658503988659
+    translation_delta_cost_weight: 0.1
+    rotation_delta_cost_weight: 0.1
+  }
+  ceres_scan_matcher_options {
+    occupied_space_weight: 1
+    translation_weight: 10
+    rotation_weight: 40
+    ceres_solver_options {
+      max_num_iterations: 20
+      num_threads: 1
+    }
+  }
+  submaps_options {
+    num_range_data: 45
+    grid_options_2d {
+      grid_type: PROBABILITY_GRID
+      resolution: 0.05
+    }
+    range_data_inserter_options {
+      range_data_inserter_type: PROBABILITY_GRID_INSERTER_2D
+      probability_grid_range_data_inserter_options_2d {
+        hit_probability: 0.55
+        miss_probability: 0.49
+        insert_free_space: true
+      }
+      tsdf_range_data_inserter_options_2d {
+        truncation_distance: 0.3
+        maximum_weight: 10
+        normal_estimation_options {
+          num_normal_samples: 4
+          sample_radius: 0.5
+        }
+        project_sdf_distance_to_scan_normal: true
+        update_weight_angle_scan_normal_to_ray_kernel_bandwidth: 0.5
+        update_weight_distance_cell_to_hit_kernel_bandwidth: 0.5
+      }
+    }
+  }
+  motion_filter_options {
+    max_time_seconds: 5
+    max_distance_meters: 0.075
+    max_angle_radians: 0.017453292519943295
+  }
+  min_range: 0.12
+  max_range: 3.5
+  missing_data_ray_length: 3
+  imu_gravity_time_constant: 10
+  num_accumulated_range_data: 1
+  loop_closure_adaptive_voxel_filter_options {
+    max_length: 0.9
+    min_num_points: 100
+    max_range: 50
+  }
+  pose_extrapolator_options {
+    constant_velocity {
+      imu_gravity_time_constant: 10
+      pose_queue_duration: 0.001
+    }
+    imu_based {
+      pose_queue_duration: 5
+      gravity_constant: 9.806
+      pose_translation_weight: 1
+      pose_rotation_weight: 1
+      imu_acceleration_weight: 1
+      imu_rotation_weight: 1
+      solver_options {
+        max_num_iterations: 10
+        num_threads: 1
+      }
+      odometry_translation_weight: 1
+      odometry_rotation_weight: 1
+    }
+  }
+}
+trajectory_builder_3d_options {
+  min_range: 1
+  max_range: 60
+  num_accumulated_range_data: 1
+  voxel_filter_size: 0.15
+  high_resolution_adaptive_voxel_filter_options {
+    max_length: 2
+    min_num_points: 150
+    max_range: 15
+  }
+  ceres_scan_matcher_options {
+    occupied_space_weight: 1
+    occupied_space_weight: 6
+    translation_weight: 5
+    rotation_weight: 400
+    ceres_solver_options {
+      max_num_iterations: 12
+      num_threads: 1
+    }
+    intensity_cost_function_options {
+      weight: 0.5
+      huber_scale: 0.3
+      intensity_threshold: 40
+    }
+  }
+  motion_filter_options {
+    max_time_seconds: 0.5
+    max_distance_meters: 0.1
+    max_angle_radians: 0.004
+  }
+  submaps_options {
+    high_resolution: 0.1
+    num_range_data: 160
+    range_data_inserter_options {
+      hit_probability: 0.55
+      miss_probability: 0.49
+      num_free_space_voxels: 2
+      intensity_threshold: 40
+    }
+    high_resolution_max_range: 20
+    low_resolution: 0.45
+  }
+  low_resolution_adaptive_voxel_filter_options {
+    max_length: 4
+    min_num_points: 200
+    max_range: 60
+  }
+  real_time_correlative_scan_matcher_options {
+    linear_search_window: 0.15
+    angular_search_window: 0.017453292519943295
+    translation_delta_cost_weight: 0.1
+    rotation_delta_cost_weight: 0.1
+  }
+  imu_gravity_time_constant: 10
+  rotational_histogram_size: 120
+  pose_extrapolator_options {
+    constant_velocity {
+      imu_gravity_time_constant: 10
+      pose_queue_duration: 0.001
+    }
+    imu_based {
+      pose_queue_duration: 5
+      gravity_constant: 9.806
+      pose_translation_weight: 1
+      pose_rotation_weight: 1
+      imu_acceleration_weight: 1
+      imu_rotation_weight: 1
+      solver_options {
+        max_num_iterations: 10
+        num_threads: 1
+      }
+      odometry_translation_weight: 1
+      odometry_rotation_weight: 1
+    }
+  }
+}
+collate_fixed_frame: true

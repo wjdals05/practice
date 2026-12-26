@@ -1,0 +1,18 @@
+#!/bin/bash
+set -e
+source setup_env.bash
+id=lap_$(date +%Y%m%d_%H%M%S)
+out=results/EXP1/$id
+mkdir -p results/EXP1 data/bags
+echo "bag_id=$id"
+mkdir "$out"
+/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher /opt/ros/humble/share/turtlebot3_gazebo/urdf/turtlebot3_burger.urdf --ros-args -p use_sim_time:=true >"$out/rsp.log" 2>&1 &
+rsp=$!
+ros2 bag record --use-sim-time -o data/bags/$id /scan /odom /imu /tf /tf_static /clock /cmd_vel /ground_truth >"$out/record.log" 2>&1 &
+bag=$!
+trap 'kill -INT $bag || true; kill -TERM $rsp || true; wait $bag || true' EXIT
+sleep 3
+ros2 node list >"$out/nodes"
+ros2 topic list -t >"$out/topics"
+for t in /cmd_vel /scan /tf /tf_static /ground_truth /clock /imu /odom; do ros2 topic info -v $t >>"$out/qos"; done
+python3 scripts/drive.py >"$out/drive.log"
