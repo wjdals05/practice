@@ -1,0 +1,30 @@
+Panels: []
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Pillar errors
+      Enabled: true
+      Topic:
+        Value: /pillar_errors
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+      Value: true
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: 21; 31; 46
+    Frame Rate: 20
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 720
+      Angle: 0
+      X: 0
+      Y: 0
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1320
+  Height: 850
