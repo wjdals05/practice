@@ -8,6 +8,7 @@ from geometry_msgs.msg import Point
 from visualization_msgs.msg import Marker, MarkerArray
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / '03-autonomous-exploration'))
+from explore import obstacles
 from measure import AXIS, evaluation_cells, grids, histories, target
 
 WHITE = (1., 1., 1.)
@@ -54,13 +55,18 @@ def area(mask, dx, color):
 
 cm = int(sys.argv[1])
 start = {20: 0, 10: 2}[cm]
-saved = histories(Path('runs/1_1.npz'))
-# Lower-left 1.10 m square, translated to the pillar centre for display.
-axis = AXIS[:550] + 1.1
-truth = target(0)[:550, :550]
-for k, dx, name in [(start, -.42, 'Square'), (start+1, .42, 'Hex')]:
+world = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+saved = histories(Path(f'runs/{world}_1.npz'))
+obstacle = {1: 0, 4: 4, 5: 4}[world]
+x, y, yaw, a, b = list(obstacles(world-1))[obstacle]
+scale = 1. if world == 1 else 1.32
+width = .55 if world == 1 else .45
+region = np.ix_(abs(AXIS-y) < width, abs(AXIS-x) < width)
+axis = AXIS[region[1].ravel()] - x
+truth = target(world-1)[region]
+for k, dx, name in [(start, -.42*scale, 'Square'), (start+1, .42*scale, 'Hex')]:
     grid = grids()[k]
-    ids = evaluation_cells(k)[:550, :550]
+    ids = evaluation_cells(k)[region]
     states = saved[f'arr_{k}'][-1]
     pred = states[ids] == 100
     fp, fn = pred & ~truth, truth & ~pred
@@ -68,15 +74,19 @@ for k, dx, name in [(start, -.42, 'Square'), (start+1, .42, 'Hex')]:
     area(fp, dx, (1., .46, .22))
     area(fn, dx, (.32, .57, 1.))
     for i in np.unique(ids[pred]):
-        outline(grid.centers[i] + 1.1 + grid.vertices, dx, .005, .002,
+        outline(grid.centers[i] - [x, y] + grid.vertices, dx, .005, .002,
                 (.06, .1, .16))
-    angles = np.arange(180)*np.pi/90
-    outline(.15*np.column_stack((np.cos(angles), np.sin(angles))),
-            dx, .01, .004, WHITE)
-    label(dx, .41, f'{name}   /   {cm} cm', .052)
-    label(dx, -.385, f'FP {fp.sum()*.04:.2f}    FN {fn.sum()*.04:.2f}', .034)
-    label(dx, -.45, f'Error  {(fp | fn).sum()*.04:.2f} cm^2', .039)
-    print(name, axis[np.any(pred,axis=0)][[0,-1]], axis[np.any(pred,axis=1)][[0,-1]], flush=True)
+    if b:
+        c, sn = np.cos(yaw), np.sin(yaw)
+        border = np.array([[-a,-b],[a,-b],[a,b],[-a,b]]) @ [[c,sn],[-sn,c]]
+    else:
+        angles = np.arange(180)*np.pi/90
+        border = a*np.column_stack((np.cos(angles), np.sin(angles)))
+    outline(border, dx, .01, .004, WHITE)
+    label(dx, .41*scale, f'{name}   /   {cm} cm', .052*scale)
+    label(dx, -.385*scale, f'FP {fp.sum()*.04:.2f}    FN {fn.sum()*.04:.2f}', .034*scale)
+    label(dx, -.45*scale, f'Error  {(fp | fn).sum()*.04:.2f} cm^2', .039*scale)
+    print(name, fp.sum()*.04, fn.sum()*.04, flush=True)
 
 rclpy.init()
 node = rclpy.create_node('pillar_errors')
